@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block content %}
+  <section class="intro">
+    <div>
+      <h1>Tulis pesan sekarang, baca lagi nanti.</h1>
+      <p>Kapsul Pesan menyimpan pesan yang baru bisa dibaca mulai tanggal tertentu. Sebelum masuk ke database MySQL, isi pesan dienkripsi dengan Stream XOR. Jadi yang tersimpan di tabel hanya ciphertext, yaitu pesan yang sudah dienkripsi.</p>
+      <a class="button primary" href="{{ url_for('new') }}">+ {{ 'Tulis kapsul baru' if counts.total else 'Tulis kapsul pertama' }}</a>
+    </div>
+    <aside class="sticky-note">
+      <strong>Catatan:</strong>
+      <p>Tanggal buka dihitung dalam WIB. Kapsul dikunci oleh aplikasi, bukan oleh enkripsinya.</p>
+    </aside>
+  </section>
+  <section aria-label="Koleksi kapsul">
+    <div class="section-head">
+      <h2>Kapsul tersimpan <span>({{ counts.total }})</span></h2>
+      <p>{% if counts.ready %}{{ counts.ready }} kapsul sudah bisa dibuka{% else %}Belum ada kapsul yang bisa dibuka{% endif %}</p>
+    </div>
+    <nav class="filters" aria-label="Filter kapsul">
+      {% for value,label in [('semua','Semua'),('tersegel','Tersegel'),('siap','Siap dibuka'),('dibuka','Sudah dibuka')] %}
+        <a href="{{ url_for('index', status=value) }}" {% if selected==value %}aria-current="page"{% endif %}>{{ label }}</a>
+      {% endfor %}
+    </nav>
+    <div class="capsule-grid">
+      {% for c in capsules %}
+        {% set ready = c.unlock_date <= today %}
+        <article class="capsule-card {% if c.opened_at %}opened{% elif ready %}ready{% endif %}">
+          <div class="card-top">
+            <span class="category">{{ c.category }}</span>
+            <span class="status">{% if c.opened_at %}Sudah dibuka{% elif ready %}Siap dibuka{% else %}Tersegel{% endif %}</span>
+          </div>
+          <div class="envelope" aria-hidden="true">
+            <svg viewBox="0 0 180 90">
+              <rect x="12" y="8" width="156" height="74" rx="2"/>
+              <path d="m13 10 77 48 77-48M13 81l53-41m101 41-53-41"/>
+              <circle cx="90" cy="56" r="12"/>
+            </svg>
+          </div>
+          <h3><a href="{{ url_for('detail', cid=c.id) }}">{{ c.title }}</a></h3>
+          <div class="card-bottom">
+            <span>Bisa dibuka: <time datetime="{{ c.unlock_date }}">{{ c.unlock_date|tanggal }}</time></span>
+            <a href="{{ url_for('detail', cid=c.id) }}" aria-label="Lihat kapsul {{ c.title }}">Lihat &rarr;</a>
+          </div>
+        </article>
+      {% else %}
+        <div class="empty">
+          <h3>{% if counts.total %}Tidak ada kapsul dengan status ini.{% else %}Belum ada kapsul.{% endif %}</h3>
+          <p>{% if counts.total %}Coba pilih filter lain atau lihat semua kapsul.{% else %}Tulis satu pesan untuk dirimu, lalu pilih kapan pesan itu boleh dibuka.{% endif %}</p>
+          <a href="{{ url_for('new' if not counts.total else 'index') }}">{{ 'Tulis kapsul pertama' if not counts.total else 'Lihat semua kapsul' }} &rarr;</a>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}

@@ -1,0 +1,831 @@
+/* Warna mengikuti DESIGN.md: biru malam untuk teks dan tombol, tembaga untuk aksen. */
+:root {
+  --night: #122b39;
+  --muted: #53646c;
+  --paper: #f6f3ec;
+  --white: #fffdf7;
+  --copper: #965731;
+  --line: #d7d5cb;
+  --mint: #c4ddd0;
+  --note: #f3e3b8;
+  --radius: 6px;
+  --hand: 'Bradley Hand', 'Segoe Print', 'Comic Sans MS', cursive;
+  --serif: Georgia, 'Times New Roman', serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--night);
+  font: 16px/1.6 'Trebuchet MS', 'Segoe UI', Arial, sans-serif;
+  /* Garis tembaga di atas halaman, seperti kop surat sederhana. */
+  border-top: 6px solid var(--copper);
+}
+
+::selection {
+  background: var(--mint);
+  color: var(--night);
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--copper);
+  outline-offset: 3px;
+}
+
+svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+code {
+  background: #ebe7dc;
+  padding: 0 4px;
+  border-radius: 3px;
+  font-size: .95em;
+}
+
+h1, h2, h3, p {
+  margin-top: 0;
+}
+
+h1, h2, h3 {
+  font-family: var(--serif);
+  font-weight: 700;
+}
+
+.shell {
+  max-width: 1100px;
+  padding: 0 32px;
+  margin: auto;
+}
+
+/* ---------- Header ---------- */
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  padding: 20px 0;
+  border-bottom: 2px solid var(--night);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 700 24px var(--serif);
+  text-decoration: none;
+}
+
+.brand svg {
+  color: var(--copper);
+}
+
+.main-nav {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  font-size: 15px;
+}
+
+.main-nav a {
+  text-decoration: none;
+}
+
+.main-nav a:hover {
+  text-decoration: underline;
+}
+
+.nav-new {
+  border: 2px solid var(--night);
+  padding: 6px 12px;
+  border-radius: var(--radius);
+  font-weight: 700;
+}
+
+.nav-new:hover {
+  background: var(--night);
+  color: var(--white);
+}
+
+/* ---------- Beranda ---------- */
+
+.intro {
+  display: grid;
+  grid-template-columns: 1fr 250px;
+  gap: 40px;
+  align-items: center;
+  padding: 44px 0 40px;
+}
+
+.intro h1 {
+  font-size: 38px;
+  line-height: 1.2;
+  margin-bottom: 14px;
+}
+
+.intro p {
+  max-width: 60ch;
+  margin-bottom: 22px;
+}
+
+/* Catatan tempel: sengaja dibuat sedikit miring agar terasa seperti tempelan kertas. */
+.sticky-note {
+  position: relative;
+  background: var(--note);
+  padding: 22px 20px 18px;
+  font-family: var(--hand);
+  font-size: 17px;
+  line-height: 1.45;
+  transform: rotate(2deg);
+  box-shadow: 2px 3px 0 rgba(18, 43, 57, .15);
+}
+
+.sticky-note::before {
+  /* Selotip kecil di bagian atas catatan. */
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 70px;
+  height: 20px;
+  margin-left: -35px;
+  background: rgba(255, 253, 247, .7);
+  border: 1px solid rgba(18, 43, 57, .1);
+  transform: rotate(-4deg);
+}
+
+.sticky-note p {
+  margin: 6px 0 0;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.section-head h2 {
+  font-size: 26px;
+  margin-bottom: 12px;
+}
+
+.section-head h2 span {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.section-head p {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.filters {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.filters a {
+  padding: 5px 14px;
+  text-decoration: none;
+  white-space: nowrap;
+  font-size: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+}
+
+.filters a:hover {
+  border-color: var(--night);
+}
+
+.filters a[aria-current] {
+  background: var(--night);
+  border-color: var(--night);
+  color: var(--white);
+  font-weight: 700;
+}
+
+.capsule-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.capsule-card {
+  border: 1px solid var(--night);
+  border-radius: var(--radius);
+  background: var(--white);
+  padding: 18px 20px;
+  /* Bayangan kaku tanpa blur, mirip kartu yang ditumpuk. */
+  box-shadow: 4px 4px 0 var(--line);
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Status ditulis seperti cap stempel pos. */
+.status {
+  border: 2px solid currentColor;
+  padding: 1px 7px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--copper);
+  transform: rotate(-3deg);
+}
+
+.envelope {
+  display: flex;
+  justify-content: center;
+  color: #a38c75;
+  margin: 16px 0;
+}
+
+.envelope svg {
+  width: 140px;
+  height: 70px;
+}
+
+.envelope circle {
+  fill: var(--copper);
+  stroke: var(--copper);
+}
+
+.capsule-card h3 {
+  font-size: 21px;
+  line-height: 1.3;
+  margin-bottom: 16px;
+  overflow-wrap: anywhere;
+}
+
+.capsule-card h3 a {
+  text-decoration: none;
+}
+
+.capsule-card h3 a:hover {
+  text-decoration: underline;
+}
+
+.card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-top: 1px dashed var(--line);
+  padding-top: 12px;
+  font-size: 13px;
+}
+
+.card-bottom span {
+  color: var(--muted);
+}
+
+.card-bottom time {
+  color: var(--night);
+  font-variant-numeric: tabular-nums;
+}
+
+.card-bottom a {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Kapsul siap dibuka diberi garis tembaga tebal; statusnya tetap tertulis. */
+.capsule-card.ready {
+  border: 2px solid var(--copper);
+  box-shadow: 4px 4px 0 var(--copper);
+}
+
+.ready .status {
+  color: #2f6b4f;
+}
+
+.capsule-card.opened .status {
+  color: var(--muted);
+}
+
+.capsule-card.opened .envelope circle {
+  fill: var(--white);
+}
+
+.empty {
+  grid-column: 1 / -1;
+  padding: 48px 24px;
+  text-align: center;
+  border: 2px dashed var(--line);
+  border-radius: var(--radius);
+}
+
+.empty h3 {
+  font-size: 24px;
+}
+
+.empty p {
+  color: var(--muted);
+}
+
+/* ---------- Umum ---------- */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 10px 20px;
+  border: 2px solid var(--night);
+  border-radius: var(--radius);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .18s ease-out;
+}
+
+.primary {
+  background: var(--night);
+  color: var(--white);
+}
+
+.primary:hover {
+  background: #254858;
+}
+
+.secondary {
+  background: transparent;
+}
+
+.secondary:hover {
+  background: #eae7de;
+}
+
+.button:disabled {
+  background: #e5e5de;
+  border-color: #c7c7bd;
+  color: #596266;
+  cursor: not-allowed;
+}
+
+.notice {
+  background: #e2eee5;
+  border-left: 5px solid #2f6b4f;
+  padding: 12px 18px;
+  margin-top: 20px;
+}
+
+.back {
+  display: inline-block;
+  margin: 24px 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.quiet {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+footer {
+  margin-top: 60px;
+  padding: 18px 0 28px;
+  border-top: 2px solid var(--night);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+footer p {
+  margin: 0 0 4px;
+}
+
+/* ---------- Formulir ---------- */
+
+.writing-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 48px;
+}
+
+.writing-layout aside h1 {
+  font-size: 34px;
+  line-height: 1.2;
+}
+
+.writing-layout aside > p {
+  max-width: 38ch;
+}
+
+.writing-tip {
+  margin: 36px 10px 28px 0;
+  transform: rotate(-1.5deg);
+}
+
+.paper-form {
+  background: var(--white);
+  border: 1px solid var(--night);
+  padding: 28px;
+  border-radius: var(--radius);
+  box-shadow: 4px 4px 0 var(--line);
+}
+
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+
+input:not([type=hidden]), select, textarea {
+  width: 100%;
+  min-height: 46px;
+  border: 1px solid #a4afaf;
+  border-radius: 4px;
+  background: #fff;
+  color: var(--night);
+  padding: 10px 12px;
+  caret-color: var(--copper);
+}
+
+/* Area pesan bergaris seperti kertas tulis; tinggi garis sama dengan line-height. */
+textarea {
+  resize: vertical;
+  line-height: 28px;
+  padding-top: 8px;
+  background:
+    linear-gradient(to right, transparent 34px, rgba(150, 87, 49, .35) 34px, rgba(150, 87, 49, .35) 35px, transparent 35px),
+    repeating-linear-gradient(to bottom, #fff 0, #fff 27px, #e3e0d6 27px, #e3e0d6 28px);
+  /* Garis digeser sebesar padding atas agar teks duduk tepat di atas garis. */
+  background-position: 0 0, 0 8px;
+  background-attachment: local;
+  padding-left: 46px;
+}
+
+input::placeholder, textarea::placeholder {
+  color: #667375;
+}
+
+small {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 20px;
+  margin: 22px 0;
+}
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 22px;
+}
+
+.form-error {
+  background: #f7e2d8;
+  border-left: 5px solid #8b3b30;
+  padding: 14px 16px;
+  margin-bottom: 22px;
+  font-size: 14px;
+}
+
+.form-error ul {
+  padding-left: 18px;
+  margin-bottom: 0;
+}
+
+/* ---------- Detail kapsul ---------- */
+
+.detail-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  gap: 36px;
+}
+
+.letter {
+  padding: 34px 38px;
+  background: var(--white);
+  border: 1px solid var(--night);
+  border-radius: var(--radius);
+  box-shadow: 4px 4px 0 var(--line);
+}
+
+.letter-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--muted);
+  border-bottom: 1px dashed var(--line);
+  padding-bottom: 10px;
+  margin-bottom: 24px;
+}
+
+.letter h1 {
+  font-size: 34px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.letter-salutation {
+  font: 22px var(--hand);
+  color: var(--copper);
+  margin-top: 28px;
+}
+
+.message {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 19px/1.9 var(--serif);
+  max-width: 65ch;
+  animation: unseal .6s ease-out;
+}
+
+.letter-signoff {
+  margin-top: 40px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+@keyframes unseal {
+  from {
+    opacity: .5;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.waiting {
+  padding: 20px 0 10px;
+  text-align: center;
+}
+
+.waiting h2 {
+  font-size: 24px;
+}
+
+.waiting p {
+  color: var(--muted);
+}
+
+/* Segel lilin sederhana. */
+.seal {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--copper);
+  color: var(--white);
+  font: italic 700 22px var(--serif);
+  border: 3px double var(--white);
+  outline: 2px solid var(--copper);
+  transform: rotate(-8deg);
+}
+
+.detail-aside h2 {
+  font-size: 22px;
+  border-bottom: 2px solid var(--night);
+  padding-bottom: 6px;
+}
+
+.detail-aside dl {
+  margin: 0;
+}
+
+.detail-aside dt {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 14px;
+}
+
+.detail-aside dd {
+  margin: 2px 0;
+  font-weight: 700;
+}
+
+.detail-aside .button {
+  margin-top: 22px;
+  width: 100%;
+}
+
+.delete-link {
+  display: block;
+  color: #8b3b30;
+  font-size: 14px;
+  text-align: center;
+  margin-top: 14px;
+}
+
+.detail-aside .quiet {
+  margin-top: 24px;
+}
+
+.behind {
+  margin-top: 32px;
+  border: 1px dashed var(--muted);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  background: var(--white);
+}
+
+.behind summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.behind summary span {
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 400;
+  margin-left: 6px;
+}
+
+.behind-content {
+  max-width: 80ch;
+  padding: 16px 0 4px;
+  font-size: 14px;
+}
+
+.behind-content label {
+  margin-top: 14px;
+}
+
+.behind-content pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #1d3442;
+  color: #e6efe9;
+  padding: 12px 14px;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+/* ---------- Konfirmasi dan error ---------- */
+
+.confirmation {
+  max-width: 620px;
+  margin: 56px auto;
+  background: var(--white);
+  border: 1px solid var(--night);
+  border-radius: var(--radius);
+  padding: 30px;
+  box-shadow: 4px 4px 0 var(--line);
+}
+
+.confirmation h1 {
+  font-size: 30px;
+}
+
+.confirmation p {
+  color: var(--muted);
+}
+
+.danger {
+  background: #8b3b30;
+  border-color: #8b3b30;
+  color: #fff;
+}
+
+.danger:hover {
+  background: #692b22;
+}
+
+* {
+  scrollbar-color: #98a6a7 var(--paper);
+  scrollbar-width: thin;
+}
+
+/* Kurangi kolom pada layar kecil agar kartu dan formulir tetap terbaca. */
+@media (max-width: 900px) {
+  .shell {
+    padding: 0 24px;
+  }
+  .intro {
+    grid-template-columns: 1fr 210px;
+    gap: 28px;
+  }
+  .capsule-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .writing-layout {
+    gap: 30px;
+  }
+  .detail-layout {
+    gap: 24px;
+    grid-template-columns: minmax(0, 1fr) 210px;
+  }
+  .letter {
+    padding: 26px;
+  }
+}
+
+@media (max-width: 600px) {
+  .shell {
+    padding: 0 16px;
+  }
+  .brand {
+    font-size: 20px;
+  }
+  .main-nav {
+    font-size: 14px;
+  }
+  .intro {
+    grid-template-columns: 1fr;
+    padding: 30px 0;
+    gap: 30px;
+  }
+  .intro h1 {
+    font-size: 30px;
+  }
+  .sticky-note {
+    margin: 0 12px;
+  }
+  .capsule-grid {
+    grid-template-columns: 1fr;
+  }
+  .writing-layout, .detail-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .writing-tip {
+    display: none;
+  }
+  .writing-layout aside h1 {
+    font-size: 28px;
+  }
+  .writing-layout aside > p {
+    max-width: none;
+  }
+  .paper-form {
+    padding: 18px;
+  }
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+  .letter {
+    padding: 20px;
+  }
+  .letter h1 {
+    font-size: 28px;
+  }
+  .detail-aside .button {
+    max-width: 280px;
+  }
+  .delete-link {
+    text-align: left;
+  }
+  .behind summary span {
+    display: block;
+    margin-left: 18px;
+  }
+  .confirmation {
+    margin: 36px 0;
+    padding: 22px;
+  }
+}
+
+/* Ikuti pengaturan pengguna yang mengurangi gerakan di layar. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

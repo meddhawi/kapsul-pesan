@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Kapsul Pesan{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+  </head>
+  <body>
+    <div class="shell">
+      <header>
+        <a class="brand" href="{{ url_for('index') }}"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect x="3" y="7" width="26" height="19" rx="2"/><path d="m4 9 12 9 12-9"/></svg>Kapsul Pesan</a>
+        <nav class="main-nav" aria-label="Menu utama">
+          <a href="{{ url_for('index') }}">Daftar kapsul</a>
+          <a class="nav-new" href="{{ url_for('new') }}">+ Tulis kapsul</a>
+        </nav>
+      </header>
+      <main>
+        {% for text in get_flashed_messages() %}
+          <div class="notice" role="status">
+            {{ text }}
+          </div>
+        {% endfor %}
+        {% block content %}
+        {% endblock %}
+      </main>
+      <footer>
+        <p>Kapsul Pesan &middot; Tugas Kriptografi &middot; Enkripsi Stream XOR &middot; Waktu mengikuti WIB</p>
+        <p>Aplikasi ini dibuat untuk belajar, bukan untuk menyimpan pesan rahasia sungguhan.</p>
+      </footer>
+    </div>
+  </body>
+</html>

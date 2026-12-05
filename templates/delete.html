@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+  <section class="confirmation">
+    <h1>Hapus kapsul ini?</h1>
+    <p>“{{ capsule.title }}” dan pesan di dalamnya akan dihapus permanen dari database aplikasi.</p>
+    <form method="post">
+      <input type="hidden" name="csrf" value="{{ session.csrf }}">
+      <div class="form-actions">
+        <button class="button danger">Ya, hapus kapsul</button>
+        <a href="{{ url_for('detail', cid=capsule.id) }}">Batal, jangan hapus</a>
+      </div>
+    </form>
+  </section>
+{% endblock %}

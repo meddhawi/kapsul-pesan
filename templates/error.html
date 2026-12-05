@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block content %}
+  <section class="confirmation">
+    <h1>{{ 'Kapsul tidak ditemukan.' if code==404 else 'Belum bisa dilanjutkan.' }}</h1>
+    <p>{{ message if code!=404 else 'Kapsul mungkin sudah dihapus atau alamatnya tidak sesuai.' }}</p>
+    <a class="button primary" href="{{ url_for('index') }}">Kembali ke daftar</a>
+  </section>
+{% endblock %}

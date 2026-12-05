@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% block title %}
+  {{ capsule.title }}
+  · Kapsul Pesan
+{% endblock %}
+{% block content %}
+  <a class="back" href="{{ url_for('index') }}">&larr; Kembali ke daftar</a>
+  <div class="detail-layout">
+    <section class="letter">
+      <div class="letter-meta">
+        <span>Kategori: {{ capsule.category }}</span>
+        <time>{{ capsule.unlock_date|tanggal }}</time>
+      </div>
+      <h1>{{ capsule.title }}</h1>
+      {% if message is not none %}
+        <p class="letter-salutation">Dari dirimu yang dulu,</p>
+        {# Isi tetap sebaris dengan tag agar indentasi tidak menambah spasi pada pesan. #}
+        <div class="message">{{ message }}</div>
+        <p class="letter-signoff">Ditulis pada {{ capsule.created_at|tanggal }}.<br>Dibuka pada {{ capsule.opened_at|tanggal }}.</p>
+      {% elif capsule.unlock_date <= today %}
+        <div class="waiting">
+          <div class="seal" aria-hidden="true">KP</div>
+          <h2>Kapsul ini sudah bisa dibuka.</h2>
+          <p>Tekan tombol di bawah untuk mendekripsi dan membaca pesannya.</p>
+          <form method="post" action="{{ url_for('open_capsule', cid=capsule.id) }}">
+            <input type="hidden" name="csrf" value="{{ session.csrf }}">
+            <button class="button primary">Buka kapsul</button>
+          </form>
+        </div>
+      {% else %}
+        <div class="waiting">
+          <div class="seal" aria-hidden="true">KP</div>
+          <h2>Masih tersegel, tinggal {{ (capsule.unlock_date-today).days }} hari lagi.</h2>
+          <p>Pesan bisa dibaca mulai {{ capsule.unlock_date|tanggal }}.</p>
+          <button class="button" disabled>Belum bisa dibuka</button>
+        </div>
+      {% endif %}
+    </section>
+    <aside class="detail-aside">
+      <h2>Info kapsul</h2>
+      <dl>
+        <dt>Ditulis</dt>
+        <dd>{{ capsule.created_at|tanggal }}</dd>
+        <dt>Boleh dibuka mulai</dt>
+        <dd>{{ capsule.unlock_date|tanggal }}, 00.00 WIB</dd>
+        <dt>Status</dt>
+        <dd>{{ 'Sudah dibuka' if capsule.opened_at else ('Siap dibuka' if capsule.unlock_date <= today else 'Tersegel') }}</dd>
+      </dl>
+      {% if not capsule.opened_at %}
+        <a class="button secondary" href="{{ url_for('edit', cid=capsule.id) }}">Ubah kapsul</a>
+      {% endif %}
+      <a class="delete-link" href="{{ url_for('delete', cid=capsule.id) }}">Hapus kapsul</a>
+      <p class="quiet">Jadwal buka diatur oleh aplikasi. Simpan kunci enkripsi di <code>.env</code> agar pesan tetap bisa didekripsi.</p>
+    </aside>
+  </div>
+  <details class="behind">
+    <summary>Lihat data terenkripsi <span>(ciphertext, nonce, dan tag)</span></summary>
+    <div class="behind-content">
+      <p>Pesan diubah menjadi byte UTF-8, lalu dienkripsi menggunakan XOR dengan aliran kunci. Hasilnya disebut ciphertext dan disimpan di MySQL. XOR dengan aliran kunci yang sama mengembalikan pesan asli.</p>
+      <p>Aliran kunci (keystream) dibentuk dengan HMAC-SHA256, nonce berupa nilai acak baru setiap enkripsi, dan counter sebagai nomor urut blok. Tag HMAC memeriksa perubahan pada nonce dan ciphertext, tetapi tidak mencakup judul, kategori, atau tanggal. Implementasi ini dibuat untuk pembelajaran.</p>
+      <label>Ciphertext (Base64)</label>
+      <pre>{{ capsule.ciphertext }}</pre>
+      <label>Nonce (hex, bukan kunci rahasia)</label>
+      <pre>{{ capsule.nonce }}</pre>
+      <label>Tag integritas (HMAC-SHA256)</label>
+      <pre>{{ capsule.auth_tag }}</pre>
+      <p>Base64 mengubah format byte agar mudah disimpan; proses enkripsinya adalah XOR. Kunci rahasia tidak ditampilkan.</p>
+    </div>
+  </details>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block title %}
+  {{ 'Ubah kapsul' if editing else 'Tulis kapsul' }}
+  · Kapsul Pesan
+{% endblock %}
+{% block content %}
+  <a class="back" href="{{ url_for('detail', cid=values.id) if editing else url_for('index') }}">&larr; {{ 'Kembali ke kapsul' if editing else 'Kembali ke daftar' }}</a>
+  <div class="writing-layout">
+    <aside>
+      <h1>{{ 'Ubah kapsul' if editing else 'Tulis kapsul baru' }}</h1>
+      <p>{{ 'Pesan lama tidak ditampilkan. Isi pesan pengganti jika ingin mengganti isinya, atau ubah judul, kategori, dan tanggalnya saja.' if editing else 'Tulis pesan untuk dirimu sendiri, lalu pilih tanggal kapan pesan itu boleh dibuka.' }}</p>
+      <div class="sticky-note writing-tip">
+        <strong>Bingung mau mulai dari mana?</strong>
+        <p>Coba awali dengan: “Waktu kamu membaca ini, semoga…”</p>
+      </div>
+      <p class="quiet">Yang dienkripsi hanya isi pesan. Judul, kategori, dan tanggal tetap tersimpan sebagai teks biasa.</p>
+    </aside>
+    <form method="post" class="paper-form">
+      <input type="hidden" name="csrf" value="{{ session.csrf }}">
+      {% if errors %}
+        <div class="form-error" role="alert">
+          <strong>
+            Kapsul belum disimpan.
+          </strong>
+          <ul>
+            {% for error in errors %}
+              <li>
+                {{ error }}
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+      <label for="title">Judul kapsul</label>
+      <input id="title" name="title" required maxlength="120" value="{{ values.get('title', '') }}" placeholder="Contoh: Untuk aku setelah UAS">
+      <div class="form-row">
+        <div>
+          <label for="category">Kategori</label>
+          <select id="category" name="category">
+            {% for category in categories %}
+              <option {% if values.get('category')==category %}selected{% endif %}>{{ category }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div>
+          <label for="unlock_date">Boleh dibuka mulai</label>
+          <input id="unlock_date" type="date" name="unlock_date" required value="{{ values.get('unlock_date', today) }}">
+          <small>Mulai pukul 00.00 WIB pada tanggal ini.</small>
+        </div>
+      </div>
+      <label for="message">{{ 'Pesan pengganti (opsional)' if editing else 'Isi pesan' }}</label>
+      {# Jangan tambahkan indentasi di dalam textarea karena akan ikut menjadi isi pesan. #}
+      <textarea id="message" name="message" rows="9" maxlength="4000" {% if not editing %}required{% endif %} aria-describedby="message-help" placeholder="Hai, aku di masa depan…">{{ values.get('message', '') }}</textarea>
+      <small id="message-help">{% if editing %}Biarkan kosong untuk mempertahankan pesan lama. {% endif %}Maksimal 4.000 karakter.</small>
+      <div class="form-actions">
+        <button class="button primary" type="submit">{{ 'Simpan perubahan' if editing else 'Simpan kapsul' }}</button>
+        <a href="{{ url_for('detail', cid=values.id) if editing else url_for('index') }}">Batal</a>
+      </div>
+    </form>
+  </div>
+{% endblock %}
